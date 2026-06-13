@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Sweet 17th</title>
+    <style>
+        /* Desain Dasar (Pink & Putih) */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6f2, #ffffff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #ff66a3;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 102, 163, 0.2);
+            max-width: 400px;
+            width: 90%;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Gaya Tombol */
+        .btn {
+            background-color: #ff66a3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 5px 15px rgba(255, 102, 163, 0.4);
+        }
+
+        .btn:hover {
+            background-color: #ff4d94;
+            transform: scale(1.05);
+        }
+
+        /* Elemen yang disembunyikan di awal */
+        .hidden {
+            display: none;
+        }
+
+        /* Gaya Gambar Ucapan */
+        .birthday-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #ff99c2;
+        }
+
+        /* Gaya Teks Ucapan Kustom */
+        .ucapan-teks {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.6;
+            white-space: pre-line; /* Agar enter di teks tetap terbaca */
+            text-align: left;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #ff66a3;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="lagu.mp3" type="audio/mpeg">
+        Browser kamu tidak mendukung pemutar musik.
+    </audio>
+
+    <div class="container">
+        
+        <div id="halaman1">
+            <h1>Ada sesuatu</h1>
+            <button class="btn" onclick="tampilkanHalaman2()">Klik Aku!</button>
+        </div>
+
+        <div id="halaman2" class="hidden">
+            <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+            <img src="foto.jpg" alt="Selamat Ulang Tahun" class="birthday-img">
+            <br>
+            <button class="btn" onclick="tampilkanHalaman3()">Next &raquo;</button>
+        </div>
+
+        <div id="halaman3" class="hidden">
+            <h1>Happy Birthday</h1>
+            
+            <div class="ucapan-teks">
+Selamat ulang tahun yang ke 17, panjang umur, sehat selalu, 
+rajin latihan basketnya, giliran pas tour bilangnya gak pernah latihan
+tapi disuruh latihan malah bilang gdk waktu.
+            </div>
+            </div>
+
+    </div>
+
+    <script>
+        // Fungsi ketika tombol pertama di klik
+        function tampilkanHalaman2() {
+            document.getElementById('halaman1').classList.add('hidden');
+            document.getElementById('halaman2').classList.remove('hidden');
+            
+            // Memutar musik otomatis (efek interaksi user)
+            var musik = document.getElementById('bgMusic');
+            musik.play().catch(function(error) {
+                console.log("Musik gagal berputar otomatis karena aturan browser, tapi tetap aman.");
+            });
+        }
+
+        // Fungsi ketika tombol Next di klik
+        function tampilkanHalaman3() {
+            document.getElementById('halaman2').classList.add('hidden');
+            document.getElementById('halaman3').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
