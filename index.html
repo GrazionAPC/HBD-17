@@ -11,12 +11,12 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #ffe6f2, #ffffff);
-            height: 100vh;
+            min-height: 100vh; /* Diubah dari height ke min-height agar responsive jika teks panjang */
             display: flex;
             justify-content: center;
             align-items: center;
             color: #ff66a3;
-            overflow: hidden;
+            overflow-x: hidden; /* Hanya mengunci scroll kesamping */
         }
 
         .container {
@@ -28,6 +28,7 @@
             max-width: 400px;
             width: 90%;
             box-sizing: border-box;
+            margin: 20px 0;
         }
 
         h1 {
@@ -47,6 +48,7 @@
             cursor: pointer;
             transition: transform 0.2s, background-color 0.2s;
             box-shadow: 0 5px 15px rgba(255, 102, 163, 0.4);
+            margin-top: 15px;
         }
 
         .btn:hover {
@@ -59,14 +61,16 @@
             display: none;
         }
 
-        /* Gaya Gambar Ucapan */
+        /* ====== PERBAIKAN PADA BAGIAN FOTO ====== */
         .birthday-img {
-            width: 100%;
-            max-height: 250px;
-            object-fit: cover;
+            width: 100%;         /* Lebar foto otomatis menyesuaikan kotak ponsel/laptop */
+            height: auto;        /* Tinggi foto otomatis mengikuti proporsi asli agar tidak gepeng */
+            max-height: 350px;   /* Batas tinggi maksimal ditingkatkan agar foto tinggi tetap terlihat bagus */
+            object-fit: contain; /* KUNCI PERBAIKAN: Foto akan ditampilkan UTUH tanpa terpotong sama sekali */
             border-radius: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 10px;
             border: 3px solid #ff99c2;
+            background-color: #fff; /* Latar belakang putih jika rasio foto berbeda */
         }
 
         /* Gaya Teks Ucapan Kustom */
@@ -74,7 +78,7 @@
             font-size: 16px;
             color: #555;
             line-height: 1.6;
-            white-space: pre-line; /* Agar enter di teks tetap terbaca */
+            white-space: pre-line;
             text-align: left;
             background: #fff0f5;
             padding: 15px;
@@ -105,7 +109,7 @@
         </div>
 
         <div id="halaman3" class="hidden">
-            <h1>Happy Birthday</h1>
+            <h1>Kartu Ucapan</h1>
             
             <div class="ucapan-teks">
 Selamat ulang tahun yang ke 17, panjang umur, sehat selalu, 
@@ -117,19 +121,16 @@ tapi disuruh latihan malah bilang gdk waktu.
     </div>
 
     <script>
-        // Fungsi ketika tombol pertama di klik
         function tampilkanHalaman2() {
             document.getElementById('halaman1').classList.add('hidden');
             document.getElementById('halaman2').classList.remove('hidden');
             
-            // Memutar musik otomatis (efek interaksi user)
             var musik = document.getElementById('bgMusic');
             musik.play().catch(function(error) {
-                console.log("Musik gagal berputar otomatis karena aturan browser, tapi tetap aman.");
+                console.log("Musik memerlukan interaksi user terlebih dahulu.");
             });
         }
 
-        // Fungsi ketika tombol Next di klik
         function tampilkanHalaman3() {
             document.getElementById('halaman2').classList.add('hidden');
             document.getElementById('halaman3').classList.remove('hidden');
